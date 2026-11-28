@@ -381,8 +381,22 @@ GtkWidget* SettingsDialog::init_opacity_tab()
 
 void SettingsDialog::apply_initial_opacity()
 {
+	/* Apply once per X session. Writing background-rgba is the only way to
+	 * make XFCE repaint a running panel, but external watchers on that key
+	 * can restart the panel, which would load this plugin again and loop.
+	 * The runtime marker breaks that cycle while still covering a fresh
+	 * login. */
+	gchar* marker = g_build_filename(g_get_user_runtime_dir(),
+		"ou-menu-opacity-applied", nullptr);
+	if (g_file_test(marker, G_FILE_TEST_EXISTS))
+	{
+		g_free(marker);
+		return;
+	}
+
 	if (!xfconf_init(nullptr))
 	{
+		g_free(marker);
 		return;
 	}
 
@@ -401,4 +415,7 @@ void SettingsDialog::apply_initial_opacity()
 		update_desktop_menu_css(true, desktop);
 		set_desktop_icon_label_alpha(desktop / 100.0);
 	}
+
+	g_file_set_contents(marker, "", 0, nullptr);
+	g_free(marker);
 }

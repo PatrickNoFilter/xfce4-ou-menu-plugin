@@ -48,6 +48,9 @@ distribution, ISO details, and screenshots.
 - A **Quick settings opacity** slider that controls the OU Quick Settings popup.
   All opacity controls live only on this page; they were removed from General and
   from Panel Preferences > Appearance.
+- The saved opacity is applied automatically once per session. Do not run an
+  external watcher that restarts `xfce4-panel` whenever `background-rgba`
+  changes: the startup nudge would be seen as a change and cause a restart loop.
 
 - A **Wallpaper** page: choose the XFCE desktop background and the LightDM login
   background from installed OU artwork, or use **Browse...** to pick any image file.

@@ -1,3 +1,9 @@
+1.0.0-rc5 (2026-11-28)
+=====
+- Opacity: apply the startup nudge only once per X session so external panel
+  watchers cannot trigger a restart loop
+- Docs: warn against external background-rgba watchers that restart the panel
+
 1.0.0-rc4 (2026-11-28)
 =====
 - Installer: ship the Wallpaper root helper and polkit rule with Meson packages
