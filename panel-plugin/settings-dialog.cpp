@@ -109,6 +109,7 @@ SettingsDialog::SettingsDialog(Settings* settings, Plugin* plugin) :
 	add_page(init_panel_preferences_tab(), "panel-preferences", "Panel Preferences");
 	add_page(init_opacity_tab(), "opacity", "Opacity");
 	add_page(init_wallpaper_tab(), "wallpaper", "Wallpaper");
+	add_page(init_theme_tab(), "theme", "Theme");
 
 	GtkStackSidebar* sidebar = GTK_STACK_SIDEBAR(gtk_stack_sidebar_new());
 	gtk_stack_sidebar_set_stack(sidebar, stack);

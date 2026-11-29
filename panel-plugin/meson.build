@@ -78,6 +78,7 @@ plugin_sources = [
   'ui/properties/panel-preferences.cpp',
   'ui/properties/opacity.cpp',
   'ui/properties/wallpaper.cpp',
+  'ui/properties/theme.cpp',
   'ui/slot.h',
   'ui/switch-icons.cpp',
   'core/window.cpp',
