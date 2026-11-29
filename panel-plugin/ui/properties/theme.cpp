@@ -163,6 +163,58 @@ void apply_theme(const std::string& gtk_theme, const std::string& icon_theme,
 		: message.c_str());
 }
 
+std::string theme_slug(const std::string& name)
+{
+	std::string slug;
+	for (char c : name)
+	{
+		if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+			slug += c;
+		else if (c >= 'A' && c <= 'Z')
+			slug += static_cast<char>(c - 'A' + 'a');
+		else if (c == ' ' || c == '-' || c == '_')
+			slug += '-';
+	}
+	return slug;
+}
+
+std::string first_existing(const std::vector<std::string>& paths)
+{
+	for (const std::string& path : paths)
+	{
+		if (g_file_test(path.c_str(), G_FILE_TEST_IS_REGULAR))
+			return path;
+	}
+	return std::string();
+}
+
+/* Locate the desktop / login wallpapers a theme ships, if any. */
+void theme_wallpapers(const std::string& theme, std::string& desktop, std::string& login)
+{
+	const std::string slug = theme_slug(theme);
+	const std::string data = std::string(g_get_user_data_dir()) + "/backgrounds";
+	const std::string home = g_get_home_dir();
+
+	desktop = first_existing({
+		data + "/" + slug + ".png",
+		data + "/" + slug + ".jpg",
+		"/usr/share/backgrounds/" + slug + "/wallpaper.png",
+		"/usr/share/backgrounds/" + slug + "/desktop.png",
+		"/usr/share/backgrounds/" + slug + ".png",
+		home + "/.themes/" + theme + "/wallpapers/" + slug + ".png",
+		"/usr/share/themes/" + theme + "/wallpapers/" + slug + ".png"
+	});
+
+	login = first_existing({
+		data + "/" + slug + "-login.png",
+		"/usr/share/backgrounds/" + slug + "/login.png",
+		"/usr/share/backgrounds/" + slug + "/login-background.png",
+		"/usr/share/backgrounds/" + slug + "/login-" + slug + ".png",
+		home + "/.themes/" + theme + "/wallpapers/" + slug + "-login.png",
+		"/usr/share/themes/" + theme + "/wallpapers/" + slug + "-login.png"
+	});
+}
+
 } // namespace
 
 /* init_theme_tab:
@@ -217,6 +269,17 @@ GtkWidget* SettingsDialog::init_theme_tab()
 	gtk_label_set_mnemonic_widget(GTK_LABEL(theme_label), theme_combo);
 	gtk_label_set_mnemonic_widget(GTK_LABEL(icon_label), icon_combo);
 
+	GtkWidget* use_desktop_wallpaper = gtk_check_button_new_with_label(
+		_("Use the theme's desktop wallpaper"));
+	GtkWidget* use_login_wallpaper = gtk_check_button_new_with_label(
+		_("Use the theme's login wallpaper"));
+	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(use_desktop_wallpaper), TRUE);
+	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(use_login_wallpaper), TRUE);
+	add_form_row(grid, COLUMN_C1, 2, nullptr, use_desktop_wallpaper, false, nullptr);
+	add_form_row(grid, COLUMN_C2, 2, nullptr, use_login_wallpaper, false, nullptr);
+	gtk_widget_set_hexpand(use_desktop_wallpaper, false);
+	gtk_widget_set_hexpand(use_login_wallpaper, false);
+
 	gtk_box_pack_start(GTK_BOX(page), make_aligned_frame("Theme", grid), false, false, 0);
 
 	GtkWidget* status = gtk_label_new("");
@@ -226,12 +289,40 @@ GtkWidget* SettingsDialog::init_theme_tab()
 	gtk_widget_set_halign(status, GTK_ALIGN_START);
 
 	GtkWidget* apply = gtk_button_new_with_mnemonic("_Apply theme");
-	connect(apply, "clicked", [theme_combo, icon_combo, status](GtkButton*)
+	connect(apply, "clicked", [theme_combo, icon_combo, status,
+		use_desktop_wallpaper, use_login_wallpaper](GtkButton*)
 	{
 		const gchar* theme = gtk_combo_box_get_active_id(GTK_COMBO_BOX(theme_combo));
 		const gchar* icons = gtk_combo_box_get_active_id(GTK_COMBO_BOX(icon_combo));
 		apply_theme(theme != nullptr ? theme : "",
 			icons != nullptr ? icons : "", status);
+
+		if (theme == nullptr)
+			return;
+
+		std::string desktop;
+		std::string login;
+		theme_wallpapers(theme, desktop, login);
+		std::string text = gtk_label_get_text(GTK_LABEL(status));
+
+		if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(use_desktop_wallpaper))
+			&& !desktop.empty())
+		{
+			set_desktop_wallpaper(desktop);
+			text += "\nDesktop wallpaper set from theme.";
+		}
+
+		if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(use_login_wallpaper))
+			&& !login.empty())
+		{
+			std::string message;
+			if (set_login_wallpaper(login, message))
+				text += "\nLogin wallpaper set from theme.";
+			else
+				text += "\n" + message;
+		}
+
+		gtk_label_set_text(GTK_LABEL(status), text.c_str());
 	});
 	GtkWidget* refresh_button = gtk_button_new_with_mnemonic(_("_Refresh themes"));
 	connect(refresh_button, "clicked", [refresh](GtkButton*)
@@ -246,8 +337,9 @@ GtkWidget* SettingsDialog::init_theme_tab()
 	gtk_box_pack_start(GTK_BOX(page), status, false, false, 0);
 
 	GtkWidget* note = gtk_label_new(
-		"The choice is stored in both XFCE and GNOME settings. The Day / Night "
-		"control on the Opacity page still switches to Adwaita / Adwaita-dark.");
+		"The choice is stored in both XFCE and GNOME settings. When the theme ships "
+		"wallpapers they can be applied with it; the Day / Night control on the "
+		"Opacity page still switches to Adwaita / Adwaita-dark.");
 	gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
 	gtk_label_set_max_width_chars(GTK_LABEL(note), 56);
 	gtk_label_set_xalign(GTK_LABEL(note), 0.0);

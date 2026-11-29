@@ -54,7 +54,9 @@ distribution, ISO details, and screenshots.
 
 - A **Theme** page: choose the GTK and icon theme from installed themes and apply
   it to both XFCE and GNOME settings; **Refresh themes** rescans after a new theme
-  is installed. The same page also sets the XFCE desktop background and the LightDM
+  is installed. When a theme ships its own desktop and login wallpapers, checkboxes
+  apply them together with the theme; those images also appear in the background
+  selectors. The same page sets the XFCE desktop background and the LightDM
   login background from installed OU artwork or **Browse...** for any image file.
   Custom images are copied to `/usr/share/backgrounds/ou-custom/` by a
   polkit-authorized root helper so the greeter can render them, and choices are

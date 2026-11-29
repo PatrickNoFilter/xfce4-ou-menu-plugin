@@ -198,8 +198,10 @@ void browse_and_set(GtkComboBoxText* combo, GtkWidget* status)
 std::vector<std::string> find_wallpapers()
 {
 	std::set<std::string> unique;
+	const std::string user_backgrounds = std::string(g_get_user_data_dir()) + "/backgrounds";
 	const gchar* directories[] = {
 		CUSTOM_DIR,
+		user_backgrounds.c_str(),
 		"/usr/share/backgrounds/ou-batang",
 		"/usr/share/backgrounds/ou-akar",
 		"/usr/share/backgrounds",
@@ -229,6 +231,37 @@ std::vector<std::string> find_wallpapers()
 			g_free(full);
 		}
 		g_dir_close(dir);
+	}
+
+	/* Themes install greeter backgrounds one level down, e.g.
+	 * /usr/share/backgrounds/canopy-city-blue/login.png */
+	GDir* root = g_dir_open("/usr/share/backgrounds", 0, nullptr);
+	if (root != nullptr)
+	{
+		const gchar* name = nullptr;
+		while ((name = g_dir_read_name(root)) != nullptr)
+		{
+			const std::string sub = std::string("/usr/share/backgrounds/") + name;
+			if (!g_file_test(sub.c_str(), G_FILE_TEST_IS_DIR))
+				continue;
+			GDir* child = g_dir_open(sub.c_str(), 0, nullptr);
+			if (child == nullptr)
+				continue;
+			const gchar* file = nullptr;
+			while ((file = g_dir_read_name(child)) != nullptr)
+			{
+				gchar* lower = g_ascii_strdown(file, -1);
+				const bool image = g_str_has_suffix(lower, ".png")
+					|| g_str_has_suffix(lower, ".jpg")
+					|| g_str_has_suffix(lower, ".jpeg");
+				g_free(lower);
+				if (!image)
+					continue;
+				unique.insert(sub + "/" + file);
+			}
+			g_dir_close(child);
+		}
+		g_dir_close(root);
 	}
 
 	return std::vector<std::string>(unique.begin(), unique.end());
@@ -495,4 +528,21 @@ GtkWidget* WhiskerMenu::build_wallpaper_section()
 
 	g_object_unref(labels);
 	return GTK_WIDGET(page);
+}
+
+namespace WhiskerMenu
+{
+
+/* Shared with the Theme page so applying a theme can also apply the
+ * wallpapers that ship with it. */
+void set_desktop_wallpaper(const std::string& path)
+{
+	apply_desktop_wallpaper(path);
+}
+
+bool set_login_wallpaper(const std::string& path, std::string& message)
+{
+	return apply_login_wallpaper(path, message);
+}
+
 }

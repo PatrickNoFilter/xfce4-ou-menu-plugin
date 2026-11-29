@@ -290,6 +290,8 @@ private:
 
 /* Wallpaper controls, embedded in the Theme page. */
 GtkWidget* build_wallpaper_section();
+void set_desktop_wallpaper(const std::string& path);
+bool set_login_wallpaper(const std::string& path, std::string& message);
 
 }
 
