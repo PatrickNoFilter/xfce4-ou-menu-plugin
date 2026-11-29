@@ -132,6 +132,17 @@ bool run_command(const std::string& command, std::string& message)
 	return ok && status == 0;
 }
 
+bool has_xfwm4_theme(const std::string& theme)
+{
+	if (theme.empty())
+		return false;
+	const std::string data = std::string(g_get_user_data_dir()) + "/themes";
+	const std::string home = std::string(g_get_home_dir()) + "/.themes";
+	return g_file_test((data + "/" + theme + "/xfwm4").c_str(), G_FILE_TEST_IS_DIR)
+		|| g_file_test((home + "/" + theme + "/xfwm4").c_str(), G_FILE_TEST_IS_DIR)
+		|| g_file_test(("/usr/share/themes/" + theme + "/xfwm4").c_str(), G_FILE_TEST_IS_DIR);
+}
+
 void apply_theme(const std::string& gtk_theme, const std::string& icon_theme,
 	GtkWidget* status)
 {
@@ -145,6 +156,15 @@ void apply_theme(const std::string& gtk_theme, const std::string& icon_theme,
 		ok &= run_command(command, message);
 		command = std::string("xfconf-query -c xsettings -p /Net/ThemeName -s ") + quoted + " --create";
 		ok &= run_command(command, message);
+
+		/* Window decorations are drawn by xfwm4, not GTK: match them to the
+		 * selected theme when it ships an xfwm4 variant. */
+		if (has_xfwm4_theme(gtk_theme))
+		{
+			command = std::string("xfconf-query -c xfwm4 -p /general/theme -s ")
+				+ quoted + " --create";
+			ok &= run_command(command, message);
+		}
 		g_free(quoted);
 	}
 
@@ -337,7 +357,8 @@ GtkWidget* SettingsDialog::init_theme_tab()
 	gtk_box_pack_start(GTK_BOX(page), status, false, false, 0);
 
 	GtkWidget* note = gtk_label_new(
-		"The choice is stored in both XFCE and GNOME settings. When the theme ships "
+		"The choice is stored in both XFCE and GNOME settings; window decorations "
+		"follow the GTK theme when it ships an xfwm4 variant. When the theme ships "
 		"wallpapers they can be applied with it; the Day / Night control on the "
 		"Opacity page still switches to Adwaita / Adwaita-dark.");
 	gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
