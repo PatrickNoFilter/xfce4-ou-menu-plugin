@@ -1,0 +1,12 @@
+Package: ou-setting-dbgsym
+Source: xfce4-meowmenu-plugin
+Version: 1.0.0~rc5-1
+Auto-Built-Package: debug-symbols
+Architecture: amd64
+Maintainer: PatrickNoFilter <PatrickNoFilter@users.noreply.github.com>
+Installed-Size: 4710
+Depends: ou-setting (= 1.0.0~rc5-1)
+Section: debug
+Priority: optional
+Description: debug symbols for ou-setting
+Build-Ids: a0200952b90675befc8ea40143f683c8c20cf2b9 b868f1221901b90d255d4ce052b290ea9afa39b1

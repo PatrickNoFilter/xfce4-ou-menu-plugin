@@ -2,8 +2,10 @@
 // pkexec without a password prompt. The helper only rewrites the LightDM
 // greeter background line; it takes no other actions.
 polkit.addRule(function(action, subject) {
+	const program = action.lookup("program");
 	if (action.id == "org.freedesktop.policykit.exec" &&
-	    action.lookup("program") == "/usr/local/libexec/ou-wallpaper-helper" &&
+	    (program == "/usr/local/libexec/ou-wallpaper-helper" ||
+	     program == "/usr/libexec/ou-wallpaper-helper") &&
 	    subject.active) {
 		return polkit.Result.YES;
 	}

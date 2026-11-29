@@ -1,0 +1,327 @@
+1.0.0-rc5 (2026-11-28)
+=====
+- Opacity: apply the startup nudge only once per X session so external panel
+  watchers cannot trigger a restart loop
+- Docs: warn against external background-rgba watchers that restart the panel
+
+1.0.0-rc4 (2026-11-28)
+=====
+- Installer: ship the Wallpaper root helper and polkit rule with Meson packages
+- Opacity: apply stored panel and desktop opacity at session start without a slider change
+- Opacity: find the active panel dynamically; avoid the D-Bus panel restart dialog
+- Image builds: allow an explicit --prefix=/usr in dev/install.sh
+- Documentation: restore README cross-links and release information
+- OU Setting: add Wallpaper page for desktop and login backgrounds, with a file picker for custom images
+
+1.0.0-rc2 (2026-11-20)
+=====
+- Bug: fix executable launch failure from search bar
+- Tests: hardening graphical Arch package validation
+- Tests: harden release gates for packaging builds
+- Docs: update screenshots and demo.gif with new UX/UI
+
+0.8.2 (2026-10-13)
+=====
+- Translations: localize built-in preset names and descriptions while preserving custom presets
+- Translations: refresh and validate all 56 catalogs, including localized AppStream metadata and translator credits
+- Installer: prevent stale development modules from shadowing package-installed plugins
+- Places: display names containing markup characters literally
+- Panel: show malformed button titles literally instead of leaving them blank or stale
+- Usage statistics: preserve statistics for application identifiers containing spaces, clear stale empty caches, and flush pending writes safely when the plugin is removed
+- Lifecycle: disconnect live settings updates and save open Properties dialogs safely when the plugin is removed
+- Navigation: keep keyboard and hover category activation independent across multiple menu instances
+- Favorites: keep switching to Favorites after sorting or reordering the list
+- UI: simplify Docked, Centered, and Full Screen composition with adaptive, preset-aware layouts and visibly distinct Properties controls
+- Presets: align built-in presets with the supported layout model and use Modern by default
+
+0.8.1 (2026-09-01)
+=====
+- Keyboard: introduce unified physical arrow navigation across Search, results, grids, sidebars, Places, and session controls
+- Keyboard: route typing and Backspace to Search, improve Calculator and Places focus behavior, and remove Ctrl+Tab focus traversal
+- UI: simplify Docked, Centered, and Full Screen composition and Properties controls with adaptive, preset-aware layouts that remain visibly distinct
+- UI: redesign Docked and Centered layouts with theme-derived surfaces, dividers, spacing, and responsive control placement
+- UI: keep Full Screen's established composition while making Applications/Places placement deterministic
+- Presets: substantially refresh Modern, align all built-in presets with the supported layout model, and use Modern by default
+- Properties: simplify layout, sidebar, profile, session, and Places settings by removing obsolete options
+- Places: present Applications and Places as a flat selector with clearer selection and consistent sizing
+- Bugfix: correct horizontal, left, and right sidebar positioning, centering, and relayout behavior
+- Bugfix: keep Applications/Places and session controls aligned and consistently sized across layouts
+- Bugfix: fix grid sizing, resizing glitches, clipping, and overflow during layout changes and scrolling
+- Bugfix: ensure Favorites, Recently Used, and All Applications appear correctly on the first opening
+- Bugfix: preserve the configured default page after initial loading
+- Bugfix: preserve favourites and other durable settings during upgrades, including temporarily unavailable applications
+- Bugfix: retain unresolved favourite identifiers and restore their rows when applications return
+- Documentation: explain preset and manual recovery when an earlier development build already erased favourites
+- Bugfix: restore arrow-key navigation after live layout changes and prevent focus regressions
+- Installer: prevent the development installer from building the package twice
+
+1.0.0-rc1 (2026-07-29)
+=====
+- UI: minor Presets and Calculator improvements
+- Release: publish verified packages, source archives, and checksums automatically from valid release tags
+- Packaging: validate Debian, Ubuntu, Fedora, and Arch package builds, installation, and version ordering
+- Packaging: declare required Exo build and runtime helpers across Debian, Fedora, and Arch packages
+- Documentation: add the support matrix, known limitations, testing procedures, and translation status
+- Community: add security reporting, contribution guidance, and structured issue templates
+- Tests: validate dependency declarations, package builds, and legacy/successor Xfce compatibility paths
+- Tests: add release identity, artifact contract, documentation, translation, and repository-presentation checks
+- Tests: retire obsolete Whisker overlap checks and duplicate release automation
+- Bugfix: make edge and corner resizing reliable across presets and display environments
+- Bugfix: use the correct Xfce helper APIs across the libxfce4ui 4.21 transition while preserving existing search actions
+- Bugifx: "Remember last mode" consistently opens Applications if disabled, if enabled restored Places sessions open on Home.
+- Bugfix: Kept Applications and Places controls, search context, and content synchronized across opening, layout, and live setting changes.
+- Bugfix: Fixed Transparent grid empty-space clicks leaving stale solid tiles while preserving theme interaction and keyboard-focus feedback.
+- Bugfix: Made Places Home shortcuts deterministic by omitting missing, Home-equivalent, and duplicate standard directories.
+
+0.8.0 (2026-07-17)
+=====
+- Drag and drop: add drag-to-favourite support for applications and Places
+- Drag and drop: add desktop drag support for applications, favourites, and Places items
+- Drag and drop: keep fullscreen fallback actions available and avoid copying folder contents
+- Places: hide stale favourites without modifying external bookmark sources
+- Calculator: add optional inline calculation with bc, Qalculate, and GNOME Calculator
+- Properties: add Calculator settings for engine, result size, and decimal precision
+- Packaging: recommend bc on Debian, Ubuntu, and Fedora while keeping Arch dependencies unchanged
+- CI: remove identity-grep job and add calculator tests
+
+0.7.2 (2026-07-13)
+=====
+- Bugfix: make grid size consistent when switching Apps/Places
+- Bugfix: harden menu callbacks and application reload lifecycles
+- Bugfix: make Places/Apps switch button size consistent with sidebar icon size in horizontal mode
+- Bugfix: make sidebar width equal to search bar width in horizontal mode
+- Security: handle launcher paths and malformed search actions safely
+- Search: make fuzzy matching Unicode-aware
+- Release: align package metadata and installation examples with 0.7.2
+- Properties: add "grid transparency" option for grid layout in result box
+- Properties: add GTK theme/rounded shape option for the Apps/Places switch
+- Presets: make the new "GTK theme" and "grid transparency" default option for Modern and FullScreen presets
+
+0.7.1 (2026-07-07)
+=====
+- Arch: simplify test book when installing from AUR
+- Arch: add test book to CI
+- Docs: removed old demo from git history
+- Bugfix: keep session buttons right-aligned when the user profile is hidden
+- Bugfix: prevent profile/session row crashes when changing Profile or Session positions live
+- Bugfix: remove a stale upstream package token from the Arch packaging notes
+
+0.7.0 (2026-06-17)
+=====
+- Opacity: serialize CSS alpha locale-independently
+- Sidebar: fit category width to measured label width, hold across modes
+- Properties: render on/off switches at natural compact size
+- Properties: refine tabs layout in two-column template
+- Opacity: replace three sliders with one menu-background opacity
+- Opacity: disconnect result-list scroll safeguard when its view is destroyed
+- Docs: update README and GitHub Pages with recent UI changes
+
+0.6.4 (2026-06-10)
+=====
+- Places: switch button UI more robust and consistent
+- Keyboard: fix Ctrl+Tab cycling among various areas of the menu
+- Keyboard and Mouse: fix possible conflicts and priorities when using both
+- Results box: fix highligted item when moving cursor or arrows across many search results
+- Sidebar: keep keyboard focus in the category list while arrowing
+- Add advisory Arch Linux packaging validation to the release pipeline
+- Tests: set scratch $HOME before gtk_init in home-search lifecycle test
+
+0.6.3 (2026-06-09)
+=====
+- Preset: "Save as new…" now adds the new preset to the dropdown immediately without a dialog reopen
+- Preset: active-preset field shows "Unsaved custom" while settings diverge from the applied preset; snaps back when they match again
+- Preset: built-in presets appear bold in the dropdown, saved customs normal, "Unsaved custom" italic
+- Preset: "Reset to defaults" now reliably clears all settings (favourites, recent, custom search actions) while preserving saved custom presets
+- Preset: import accepts files with unknown keys or a newer schema version instead of rejecting them
+- Preset: rename updates the dropdown label immediately without a dialog reopen
+- Layout: add "Centered" mode — menu opens anchored to the geometric centre of the panel-button's monitor; re-centres continuously during interactive resize
+- Layout: in Full-Screen mode, panel gap and corner radius are now greyed out, consistent with width and height (previously only width/height were disabled)
+- Layout: in Centered mode, panel gap is greyed out (not applicable to a floating window); width, height and corner radius remain configurable
+- Preset: new "Minimal" built-in — a compact, distraction-free launcher
+- Preset: Modern now ships with fully opaque surfaces
+- Preset: Full Screen now uses an 80% translucent backdrop
+
+0.6.2 (2026-06-08)
+=====
+- Fixed: setting Profile Position or Commands Position to "Hidden" now actually hides the avatar/username or session buttons in the menu (was stored but never applied).
+- Fixed: when both Profile and Commands are set to "Hidden" in a docked layout, the entire user/session row collapses instead of leaving an empty strip.
+- Fixed: Full-Screen opacity slider now applies live without restarting the panel.
+- Fixed: Full-screen opacity now governs the entire menu surface, including the results/applications area (previously only the background was affected).
+- Fixed: App-box opacity now reaches true full transparency at 0; there is no longer a minimum floor below which the slider has no effect.
+- Fixed: All opacity controls (sidebar, app-box, full-screen) now honor a consistent 0 = fully transparent / 100 = fully solid contract.
+- Fixed: In docked mode, setting app-box opacity to 0 no longer lets the categories/sidebar region bleed through as a solid floor behind the results area.
+- Removed: "Show item metadata" toggle from the Places preferences tab — the option was stored but never used.
+- Removed: redundant "Bottom Right" option from the Profile Position dropdown (it rendered identically to "Bottom"); Commands Position retains it as it is distinct there.
+- Removed: orphaned grid layout settings (auto-size, columns, rows) that were stored but had no effect.
+- Migration: upgrading from a previous configuration automatically cleans the stored keys for all removed settings and rewrites "bottom-right" profile position to "bottom" (schema v6).
+
+0.6.1 (2026-06-05)
+=====
+- Places: fix use-after-free when activating a search result — item is now opened before the menu closes.
+- Places: extend the same lifetime fix to context-menu actions (Open, Open Containing, Open in Terminal, Open With).
+- Places: open failures now show a single dialog naming the item and including the system error reason; blank/discarded errors are gone.
+- Places: shell-quote paths passed to the external file-manager and terminal helper, fixing names with spaces, quotes, or $(...).
+- Preset: fresh installs now reliably land on the Modern preset; the old property-count heuristic was fragile and could misdetect a first run as an upgrade on both dev and packaged installs
+- Preset: Properties → General preset field is never blank; when the active layout matches no preset or the identity is unset, the field shows "Custom"
+- Dev: uninstall.sh now clears the plugin's full Xfconf state (including the new /initialized marker) so a reinstall is always detected as a genuine fresh install
+- Dev: development tooling (install.sh, uninstall.sh, and the maintainer notes) is consolidated under dev/
+- Sidebar: fix weird FullScree behaviour when SideBar is off
+- Sidebar: fix sidebar width when it's horizontal in docked style presets
+
+0.6.0 (2026-06-04)
+=====
+- add Top and Bottom sidebar positions with a horizontal scrollable icon strip
+- add "Enable sidebar" switch; when off, the Apps/Places switch moves into the search bar with a category heading in the results view
+- add "Show icons" option for the Apps/Places switch; orientation adapts to the current sidebar layout
+- sidebar width is now stable when switching between Apps and Places modes
+- built-in presets now fully reset all governed settings on apply (sidebar enabled, position, icon-only mode)
+- Properties dialog syncs all tabs and control sensitivities immediately when a preset is switched
+- Modern preset is now the fresh-install default; upgrades preserve the existing layout
+- icon-only mode is consistent across Apps and Places
+
+0.5.5 (2026-06-03)
+=====
+- menu background fallback now matches the active theme (light or dark)
+- preferences and "What's New" windows no longer open off-screen on HiDPI displays
+- audited all hard-coded pixel constants; no scaling bugs found
+
+0.5.4 (2026-06-01)
+=====
+- Tab now switches directly between Applications and Places
+- Ctrl+Tab cycles focus areas (zones)
+- show missing Places items as muted, with their Open action disabled
+- keep the Open-containing-folder action available for missing items
+
+0.5.3 (2026-05-29)
+=====
+- enable keyboard navigation
+- add keyboard docs in GitHub Pages
+
+0.5.2 (2026-05-27)
+=====
+- Enable GitHub Pages
+- Project documentation in docs/
+
+0.5.1 (2026-05-27)
+=====
+- Code reorganized into seven domain modules (core, config, presets, search, places, launcher, ui)
+- Foundation for future feature work
+- All tests pass; Xfconf keys and translations stable
+
+0.5.0 (2026-05-25)
+=====
+- reorganize repo root
+- remove release branch, only use tag and GitHub Releases
+- one unified CI pipeline to main branch
+
+0.4.5 (2026-05-25)
+=====
+- fix other issues on Suse Leap 15.6
+- packaging CI can be run on every branch
+- reduce artifacts retention for non-release stuff
+
+0.4.4 (2026-05-22)
+=====
+- fix broken packaging for Suse Leap
+- simplify packaging CI
+
+0.4.3 (2026-05-21)
+=====
+- fix broken dependencies from WhiskerMenu
+- add install.sh and uninstall.sh | only for beta testers
+- add uninstall guide to readme depending on installation method
+
+0.4.2 (2026-05-20)
+=====
+- hotfix missing ubuntu package
+- clarify official and unofficial multi-distro support in readme.md
+
+0.4.1 (2026-05-20)
+=====
+- fix broken rpm package creation
+- first test of GitHub CI for rpm/deb package attachments
+
+0.4.0 (2026-05-19)
+=====
+- implement first CI workflow (main and release PRs)
+- add tests for Fedora, Ubuntu, Debian
+- fix small issues causing sanitizers failure
+- fix small dependency issues between Ubuntu 24.04 and 26.04 in readme
+
+0.3.3 (2026-05-19)
+=====
+- update readme, last minor update before 0.4.x
+- add --icons parameter to the development install helper
+
+0.3.2 (2026-05-17)
+=====
+- update github workflow to standardize release details
+- remove Whisker's hard-coded version details
+- brand new Meow icon added
+- refactoring dev-load.sh to rebuild this launcher (for dev only)
+
+0.3.1 (2026-05-17)
+=====
+- extend language support with machine-assisted drafts for all languages already supported by Whisker Menu
+- language support covers new Property and Places
+- update readme
+
+0.3.0 (2026-05-15)
+=====
+- Places brand new features to explore files and folders
+- update readme and installation guide
+
+0.2.3 (2026-05-14)
+=====
+- fix searchbar alignment in full screen layout
+- fix sidebar disappearing when search in full screen layout
+- update About window and README
+
+0.2.2 (2026-05-13)
+======
+- complete refactor of Properties window for an easier customization
+- adding simple conf files to edit default presets without Properties UI
+
+0.2.1 (2026-05-12)
+======
+- bugfixing opacity issues in default presets
+- improve FullScreen preset layout
+
+0.2.0 (2026-05-09)
+======
+- add Presets: Classic, Modern (default), FullScreen
+- more customization options
+
+0.1.0 (2026-05-04)
+======
+- first release from Whisker fork
+- add advanced search options
+
+WHISKER MENU DEVELOPMENT BEFORE FORK
+
+2.10.1 (2026-02-21)
+======
+- Fix meson to make minsize an optimized build
+- Bring settings dialog to front if already shown
+- Translation Updates:
+  Asturian, Esperanto, Georgian, Kazakh, Korean, Occitan (post 1500),
+  Slovenian, Spanish, Thai
+
+2.10.0 (2025-05-21)
+======
+- meson-build: Automate copyright year management
+- Add basic GitLab pipeline
+- Add meson build
+- po: Add LINGUAS and POTFILES
+- Remove outdated install instructions
+- Remove unused search flags variable
+- Replace deprecated exo with libxfce4ui 4.21.0
+- Fix missing declaration warning
+- Fix shadowed variables
+- Fix unused lambda capture warning
+- Translation Updates:
+  Bulgarian, Chinese (China), Turkish
+
+2.9.x and below
+======
+Check the official Whisker Menu GitHub repo.

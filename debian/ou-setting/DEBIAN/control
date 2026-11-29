@@ -1,0 +1,18 @@
+Package: ou-setting
+Source: xfce4-meowmenu-plugin
+Version: 1.0.0~rc5-1
+Architecture: amd64
+Maintainer: PatrickNoFilter <PatrickNoFilter@users.noreply.github.com>
+Installed-Size: 1842
+Depends: libatk1.0-0t64 (>= 1.12.4), libc6 (>= 2.38), libcairo2 (>= 1.14.0), libexo-2-0 (>= 0.11.0), libgarcon-1-0 (>= 0.6.2), libgcc-s1 (>= 3.0), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.44.0), libgtk-3-0t64 (>= 3.21.6), libpango-1.0-0 (>= 1.14.0), libstdc++6 (>= 13.1), libxfce4panel-2.0-4 (>= 4.13.0), libxfce4ui-2-0 (>= 4.15.6), libxfce4util7 (>= 4.17.1), libxfconf-0-3 (>= 4.6.0), exo-utils, xfce4-panel
+Recommends: bc
+Conflicts: xfce4-meowmenu-plugin
+Replaces: xfce4-meowmenu-plugin
+Section: xfce
+Priority: optional
+Homepage: https://github.com/PatrickNoFilter/xfce4-ou-menu-plugin
+Description: OU Setting - OU Linux menu launcher and settings for Xfce
+ OU Setting provides the OU Menu panel launcher and its settings dialog,
+ including the Theme page for GTK, icon, window-decoration, wallpaper and
+ login-background selection. It is an OU Linux fork of MeowMenu, which
+ originated as a fork of Xfce's Whisker Menu.

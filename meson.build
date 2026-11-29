@@ -161,6 +161,8 @@ extra_cflags += [
   '-DINCLUDEDIR="@0@"'.format(get_option('prefix') / get_option('includedir')),
   '-DLIBDIR="@0@"'.format(get_option('prefix') / get_option('libdir')),
   '-DLIBEXECDIR="@0@"'.format(get_option('prefix') / get_option('libexecdir')),
+  '-DOU_WALLPAPER_HELPER="@0@/ou-wallpaper-helper"'.format(
+      get_option('prefix') / get_option('libexecdir')),
   '-DLOCALEDIR="@0@"'.format(get_option('prefix') / get_option('localedir')),
   '-DLOCALSTATEDIR="@0@"'.format(get_option('prefix') / get_option('localstatedir')),
   '-DSBINDIR="@0@"'.format(get_option('prefix') / get_option('sbindir')),

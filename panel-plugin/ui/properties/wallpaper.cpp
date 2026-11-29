@@ -32,7 +32,10 @@ namespace
 /* Root-side helper installed with the OU live image. Only the login
  * background needs elevated privileges; desktop changes go straight to
  * xfconf from this process. */
-const gchar* const LOGIN_HELPER = "/usr/local/libexec/ou-wallpaper-helper";
+#ifndef OU_WALLPAPER_HELPER
+#define OU_WALLPAPER_HELPER "/usr/local/libexec/ou-wallpaper-helper"
+#endif
+const gchar* const LOGIN_HELPER = OU_WALLPAPER_HELPER;
 
 const gchar* const GREETER_CONF = "/etc/lightdm/lightdm-gtk-greeter.conf";
 

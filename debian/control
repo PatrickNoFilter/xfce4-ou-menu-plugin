@@ -25,7 +25,7 @@ Vcs-Browser: https://github.com/PatrickNoFilter/xfce4-ou-menu-plugin
 Vcs-Git: https://github.com/PatrickNoFilter/xfce4-ou-menu-plugin.git
 Rules-Requires-Root: no
 
-Package: xfce4-meowmenu-plugin
+Package: ou-setting
 Architecture: any
 Depends:
  ${shlibs:Depends},
@@ -34,8 +34,10 @@ Depends:
  xfce4-panel
 Recommends:
  bc
-Description: OU Linux menu launcher plugin for the Xfce panel
- OU Menu is a panel-plugin launcher for the Xfce desktop. It is an
- OU Linux fork of MeowMenu, which originated as a fork of Xfce's Whisker Menu
- and keeps the familiar panel-launcher feel while bringing a cleaner
- modern look and a more capable search bar.
+Conflicts: xfce4-meowmenu-plugin
+Replaces: xfce4-meowmenu-plugin
+Description: OU Setting - OU Linux menu launcher and settings for Xfce
+ OU Setting provides the OU Menu panel launcher and its settings dialog,
+ including the Theme page for GTK, icon, window-decoration, wallpaper and
+ login-background selection. It is an OU Linux fork of MeowMenu, which
+ originated as a fork of Xfce's Whisker Menu.
