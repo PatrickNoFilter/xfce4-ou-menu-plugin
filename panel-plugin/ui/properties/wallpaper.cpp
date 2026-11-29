@@ -375,7 +375,7 @@ bool apply_login_wallpaper(const std::string& path, std::string& message)
  * Builds the Wallpaper page: two selectors (desktop / login), an Apply
  * button and a status line. Choices are taken from installed OU artwork.
  */
-GtkWidget* SettingsDialog::init_wallpaper_tab()
+GtkWidget* WhiskerMenu::build_wallpaper_section()
 {
 	const std::vector<std::string> wallpapers = find_wallpapers();
 	const std::string desktop_current = current_desktop_wallpaper();
@@ -494,5 +494,5 @@ GtkWidget* SettingsDialog::init_wallpaper_tab()
 	gtk_box_pack_start(GTK_BOX(page), note, false, false, 0);
 
 	g_object_unref(labels);
-	return wrap_in_scrolled(GTK_WIDGET(page));
+	return GTK_WIDGET(page);
 }

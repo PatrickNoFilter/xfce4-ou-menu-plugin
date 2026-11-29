@@ -52,11 +52,13 @@ distribution, ISO details, and screenshots.
   external watcher that restarts `xfce4-panel` whenever `background-rgba`
   changes: the startup nudge would be seen as a change and cause a restart loop.
 
-- A **Wallpaper** page: choose the XFCE desktop background and the LightDM login
-  background from installed OU artwork, or use **Browse...** to pick any image file.
-  Custom images are copied to `/usr/share/backgrounds/ou-custom/` by a polkit-authorized
-  root helper so the greeter can render them, and choices are remembered in
-  `~/.config/ou-wallpapers`.
+- A **Theme** page: choose the GTK and icon theme from installed themes and apply
+  it to both XFCE and GNOME settings; **Refresh themes** rescans after a new theme
+  is installed. The same page also sets the XFCE desktop background and the LightDM
+  login background from installed OU artwork or **Browse...** for any image file.
+  Custom images are copied to `/usr/share/backgrounds/ou-custom/` by a
+  polkit-authorized root helper so the greeter can render them, and choices are
+  remembered in `~/.config/ou-wallpapers`.
 
 ![Opacity settings](assets/opacity.png)
 

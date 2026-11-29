@@ -99,7 +99,6 @@ private:
 	GtkWidget* init_system_language_tab();
 	GtkWidget* init_panel_preferences_tab();
 	GtkWidget* init_opacity_tab();
-	GtkWidget* init_wallpaper_tab();
 	GtkWidget* init_theme_tab();
 
 	// Sub-section helpers used by init_search_bar_tab(); each appends one
@@ -288,6 +287,9 @@ private:
 	GtkWidget* m_alias_add = nullptr;
 	GtkWidget* m_alias_remove = nullptr;
 };
+
+/* Wallpaper controls, embedded in the Theme page. */
+GtkWidget* build_wallpaper_section();
 
 }
 

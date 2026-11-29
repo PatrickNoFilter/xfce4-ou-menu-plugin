@@ -254,6 +254,8 @@ GtkWidget* SettingsDialog::init_theme_tab()
 	gtk_widget_set_halign(note, GTK_ALIGN_START);
 	gtk_box_pack_start(GTK_BOX(page), note, false, false, 0);
 
+	gtk_box_pack_start(GTK_BOX(page), build_wallpaper_section(), false, false, 0);
+
 	g_object_unref(labels);
 	return wrap_in_scrolled(GTK_WIDGET(page));
 }
