@@ -171,17 +171,6 @@ void apply_theme(const std::string& gtk_theme, const std::string& icon_theme,
  */
 GtkWidget* SettingsDialog::init_theme_tab()
 {
-	const std::vector<std::string> gtk_themes = find_theme_dirs({
-		"/usr/share/themes", "/usr/local/share/themes",
-		std::string(g_get_home_dir()) + "/.themes",
-		std::string(g_get_user_data_dir()) + "/themes"
-	}, "gtk-3.0");
-	const std::vector<std::string> icon_themes = find_theme_dirs({
-		"/usr/share/icons", "/usr/local/share/icons",
-		std::string(g_get_home_dir()) + "/.icons",
-		std::string(g_get_user_data_dir()) + "/icons"
-	}, "index.theme");
-
 	const std::string current_gtk = current_setting(
 		"org.gnome.desktop.interface", "gtk-theme", "xsettings", "/Net/ThemeName");
 	const std::string current_icons = current_setting(
@@ -200,8 +189,28 @@ GtkWidget* SettingsDialog::init_theme_tab()
 
 	limit_combo_width(theme_combo);
 	limit_combo_width(icon_combo);
-	fill_combo(GTK_COMBO_BOX_TEXT(theme_combo), gtk_themes, current_gtk);
-	fill_combo(GTK_COMBO_BOX_TEXT(icon_combo), icon_themes, current_icons);
+
+	/* Rescan on demand: themes installed after the dialog opened are not
+	 * visible until the lists are rebuilt. */
+	auto refresh = [theme_combo, icon_combo, current_gtk, current_icons]()
+	{
+		const std::vector<std::string> gtk_themes = find_theme_dirs({
+			"/usr/share/themes", "/usr/local/share/themes",
+			std::string(g_get_home_dir()) + "/.themes",
+			std::string(g_get_user_data_dir()) + "/themes"
+		}, "gtk-3.0");
+		const std::vector<std::string> icon_themes = find_theme_dirs({
+			"/usr/share/icons", "/usr/local/share/icons",
+			std::string(g_get_home_dir()) + "/.icons",
+			std::string(g_get_user_data_dir()) + "/icons"
+		}, "index.theme");
+
+		gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(theme_combo));
+		gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(icon_combo));
+		fill_combo(GTK_COMBO_BOX_TEXT(theme_combo), gtk_themes, current_gtk);
+		fill_combo(GTK_COMBO_BOX_TEXT(icon_combo), icon_themes, current_icons);
+	};
+	refresh();
 
 	add_form_row(grid, COLUMN_C1, 0, theme_label, theme_combo, false, labels);
 	add_form_row(grid, COLUMN_C1, 1, icon_label, icon_combo, false, labels);
@@ -224,7 +233,16 @@ GtkWidget* SettingsDialog::init_theme_tab()
 		apply_theme(theme != nullptr ? theme : "",
 			icons != nullptr ? icons : "", status);
 	});
-	gtk_box_pack_start(GTK_BOX(page), apply, false, false, 0);
+	GtkWidget* refresh_button = gtk_button_new_with_mnemonic(_("_Refresh themes"));
+	connect(refresh_button, "clicked", [refresh](GtkButton*)
+	{
+		refresh();
+	});
+
+	GtkWidget* buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+	gtk_box_pack_start(GTK_BOX(buttons), apply, false, false, 0);
+	gtk_box_pack_start(GTK_BOX(buttons), refresh_button, false, false, 0);
+	gtk_box_pack_start(GTK_BOX(page), buttons, false, false, 0);
 	gtk_box_pack_start(GTK_BOX(page), status, false, false, 0);
 
 	GtkWidget* note = gtk_label_new(
