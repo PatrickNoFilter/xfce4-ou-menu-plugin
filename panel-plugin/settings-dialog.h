@@ -292,6 +292,7 @@ private:
 GtkWidget* build_wallpaper_section();
 void set_desktop_wallpaper(const std::string& path);
 bool set_login_wallpaper(const std::string& path, std::string& message);
+void remember_wallpapers(const std::string& desktop, const std::string& login);
 
 }
 

@@ -548,4 +548,16 @@ bool set_login_wallpaper(const std::string& path, std::string& message)
 	return apply_login_wallpaper(path, message);
 }
 
+void remember_wallpapers(const std::string& desktop, const std::string& login)
+{
+	std::string saved_desktop;
+	std::string saved_login;
+	load_custom_paths(saved_desktop, saved_login);
+	if (!desktop.empty())
+		saved_desktop = desktop;
+	if (!login.empty())
+		saved_login = login;
+	save_custom_paths(saved_desktop, saved_login);
+}
+
 }

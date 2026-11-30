@@ -325,10 +325,13 @@ GtkWidget* SettingsDialog::init_theme_tab()
 		theme_wallpapers(theme, desktop, login);
 		std::string text = gtk_label_get_text(GTK_LABEL(status));
 
+		std::string saved_desktop;
+		std::string saved_login;
 		if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(use_desktop_wallpaper))
 			&& !desktop.empty())
 		{
 			set_desktop_wallpaper(desktop);
+			saved_desktop = desktop;
 			text += "\nDesktop wallpaper set from theme.";
 		}
 
@@ -337,10 +340,18 @@ GtkWidget* SettingsDialog::init_theme_tab()
 		{
 			std::string message;
 			if (set_login_wallpaper(login, message))
+			{
+				saved_login = login;
 				text += "\nLogin wallpaper set from theme.";
+			}
 			else
 				text += "\n" + message;
 		}
+
+		/* Keep the autostart persistence file in sync: without this the next
+		 * login restores the previously selected wallpapers. */
+		if (!saved_desktop.empty() || !saved_login.empty())
+			remember_wallpapers(saved_desktop, saved_login);
 
 		gtk_label_set_text(GTK_LABEL(status), text.c_str());
 	});
